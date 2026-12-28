@@ -54,7 +54,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/firmware release-assets
-          cp index.html manifest.json _site/
+          cp docs/index.html _site/index.html
+          cp docs/manifest.json _site/manifest.json
+          cp -r assets _site/assets
+          printf '{"version":"7.0.0","commit":"%s"}\n' "$GITHUB_SHA" > _site/version.json
           BUILD_DIR=".pio/build/cardputer_adv"
           BOOT_APP0="$(find "$HOME/.platformio/packages" -path "*/tools/partitions/boot_app0.bin" -print -quit)"
           test -n "$BOOT_APP0"
@@ -67,9 +70,10 @@ jobs:
             0x8000 "$BUILD_DIR/partitions.bin" \
             0xe000 "$BOOT_APP0" \
             0x10000 "$BUILD_DIR/firmware.bin"
+          cp "$BUILD_DIR/firmware.bin" _site/firmware/REAPER-app.bin
           cp _site/firmware/REAPER-merged.bin release-assets/REAPER-merged.bin
           cp "$BUILD_DIR/firmware.bin" release-assets/REAPER-firmware.bin
-          cp manifest.json release-assets/manifest.json
+          cp docs/manifest.json release-assets/manifest.json
           cd release-assets
           sha256sum REAPER-merged.bin REAPER-firmware.bin manifest.json > SHA256SUMS.txt
 
