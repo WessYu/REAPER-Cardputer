@@ -336,7 +336,7 @@ static void drawListHeader(const char* title, const char* status) {
     u8g2.drawStr(3, 9, title);
     if (status) {
         u8g2.setFont(u8g2_font_5x7_tr);
-        u8g2.drawStr(96, 9, status);
+        u8g2.drawStr(66, 9, status);
     }
     UiTheme::drawBattery(u8g2, 94, 2);
     u8g2.setDrawColor(1);
@@ -364,20 +364,92 @@ static void drawListRow(int row, const char* label, const char* sub, bool select
     u8g2.setDrawColor(1);
 }
 
-static void drawFlatMenu() {
-    uint8_t total = menuFlatCount();
+// REAPER v10: Flipper-style grid, same REAPER visual (black, white
+// dot-matrix, inverted header, inverted selection). Home is a 3x3
+// category grid; a category is a 3-column grid of its tools.
+static const char* const GRID_SHORT[] = {
+    "WI-FI", "RF/433", "BLE/BT", "NFC/IR", "USB",
+    "REDE", "FERRAM.", "JOGOS", "SISTEMA"
+};
+
+static void drawGridCell(int col, int row, const char* line1,
+                         const char* line2, bool selected) {
+    int x = 1 + col * 42;
+    int y = 13 + row * 17;
+    if (selected) {
+        u8g2.setDrawColor(1);
+        u8g2.drawRBox(x, y, 41, 16, 2);
+        u8g2.setDrawColor(0);
+    } else {
+        u8g2.setDrawColor(1);
+        u8g2.drawRFrame(x, y, 41, 16, 2);
+    }
+    u8g2.setFont(u8g2_font_5x7_tr);
+    int w1 = u8g2.getStrWidth(line1);
+    u8g2.drawStr(x + max(1, (41 - w1) / 2), y + 7, line1);
+    if (line2 && line2[0]) {
+        int w2 = u8g2.getStrWidth(line2);
+        u8g2.drawStr(x + max(1, (41 - w2) / 2), y + 14, line2);
+    }
+    u8g2.setDrawColor(1);
+}
+
+static void drawHomeGrid() {
+    u8g2.clearBuffer();
+    drawListHeader("// REAPER", "v10");
+    for (int i = 0; i < menuCategoryCount() && i < 9; i++) {
+        const MenuCategory& cat = menuCategoryAt(i);
+        char count[8];
+        snprintf(count, sizeof(count), "%d tools", cat.count);
+        drawGridCell(i % 3, i / 3, GRID_SHORT[i], count,
+                     i == category_index);
+    }
+    u8g2.sendBuffer();
+}
+
+static void drawCategoryGrid() {
+    const MenuCategory& cat = menuCategoryAt(category_index);
     u8g2.clearBuffer();
     char status[8];
-    snprintf(status, sizeof(status), "%d/%d", category_app_index + 1, total);
-    drawListHeader("// REAPER", status);
-    int start = constrain(category_app_index - 2, 0, max(0, (int)total - 5));
-    for (int row = 0; row < 5 && start + row < total; row++) {
-        int appIdx = menuFlatAppIndex(start + row);
-        drawListRow(row, menu_labels[appIdx], nullptr, start + row == category_app_index);
+    snprintf(status, sizeof(status), "%d/%d",
+             category_app_index + 1, cat.count);
+    drawListHeader(cat.name, status);
+    int totalRows = (cat.count + 2) / 3;
+    int selRow = category_app_index / 3;
+    int startRow = constrain(selRow - 1, 0, max(0, totalRows - 3));
+    for (int r = 0; r < 3; r++) {
+        for (int c = 0; c < 3; c++) {
+            int pos = (startRow + r) * 3 + c;
+            if (pos >= cat.count) continue;
+            const char* label = menu_labels[cat.apps[pos]];
+            // Split into two short lines at a space when possible.
+            char line1[10] = {0};
+            char line2[10] = {0};
+            const char* space = strchr(label, ' ');
+            if (space && space - label <= 8) {
+                size_t n = min<size_t>(space - label, 8);
+                memcpy(line1, label, n);
+                snprintf(line2, sizeof(line2), "%.8s", space + 1);
+            } else {
+                snprintf(line1, sizeof(line1), "%.8s", label);
+                if (strlen(label) > 8)
+                    snprintf(line2, sizeof(line2), "%.8s", label + 8);
+            }
+            drawGridCell(c, r, line1, line2, pos == category_app_index);
+        }
+    }
+    if (totalRows > 3) {
+        int railH = 48;
+        int markerH = max(6, railH * 3 / totalRows);
+        int markerY = 13 + ((railH - markerH) * startRow) /
+                           max(1, totalRows - 3);
+        u8g2.drawVLine(126, 13, railH);
+        u8g2.drawBox(125, markerY, 3, markerH);
     }
     u8g2.sendBuffer();
 }
 
 void drawReaperMenu() {
-    drawFlatMenu();
+    if (browsingCategoryApps) drawCategoryGrid();
+    else drawHomeGrid();
 }

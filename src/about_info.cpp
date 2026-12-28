@@ -26,7 +26,7 @@ static const char* about_lines[] = {
     "Cap: CC1101 + NFC",
     "Tela: 240x135",
     "Suite: REAPER",
-    "Version: 9.0",
+    "Version: 10.0",
     "Build: REAPER OS",
     "IG: wess_blood",
     "Git: WessYu",

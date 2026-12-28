@@ -273,9 +273,10 @@ void setup() {
 
     Input.begin();
     Host.registerApps(apps, APPS_COUNT);
-    browsingCategoryApps = true;
+    browsingCategoryApps = false;
+    category_index = 0;
     category_app_index = 0;
-    menu_index = menuFlatAppIndex(0);
+    menu_index = menuCategoryAppIndex(0, 0);
 
     
     for (int i = 0; i <= 100; i += 5) {
@@ -299,35 +300,68 @@ void loop() {
     Input.update();
 
     if (!runningApp) {
-        // --- NAVEGACIÓN DEL MENÚ ---
-        // repeating() = primer pulso + auto-repeat fluido (reemplaza delay(200))
-        if (Input.repeating(BTN_ID_UP)) {
-            AudioFeedback::menuMove();
-            category_app_index--;
-            if (category_app_index < 0) category_app_index = menuFlatCount() - 1;
-            menu_index = menuFlatAppIndex(category_app_index);
-        }
-        if (Input.repeating(BTN_ID_DOWN)) {
-            AudioFeedback::menuMove();
-            category_app_index++;
-            if (category_app_index >= menuFlatCount()) category_app_index = 0;
-            menu_index = menuFlatAppIndex(category_app_index);
+        // --- NAVEGACAO DO MENU (v10 grade 3x3) ---
+        // Setas do Cardputer (; . , /) e WASD. Esquerda/direita anda
+        // 1, cima/baixo pula uma linha (3). ENTER abre, BACK volta.
+        {
+            static bool prevL = false, prevR = false;
+            static bool prevW = false, prevS = false;
+            bool keyL = false, keyR = false, keyW = false, keyS = false;
+#ifdef REAPER_CARDPUTER_ADV
+            keyL = cardputerKeyPressed(',') || cardputerKeyPressed('a');
+            keyR = cardputerKeyPressed('/') || cardputerKeyPressed('d');
+            keyW = cardputerKeyPressed('w');
+            keyS = cardputerKeyPressed('s');
+#endif
+            int total = browsingCategoryApps
+                ? menuCategoryAt(category_index).count
+                : menuCategoryCount();
+            int& sel = browsingCategoryApps ? category_app_index
+                                            : category_index;
+            int delta = 0;
+            if (Input.repeating(BTN_ID_UP) || (keyW && !prevW)) delta = -3;
+            if (Input.repeating(BTN_ID_DOWN) || (keyS && !prevS)) delta = 3;
+            if (keyL && !prevL) delta = -1;
+            if (keyR && !prevR) delta = 1;
+            prevL = keyL; prevR = keyR; prevW = keyW; prevS = keyS;
+            if (delta != 0 && total > 0) {
+                AudioFeedback::menuMove();
+                sel = (sel + delta) % total;
+                if (sel < 0) sel += total;
+                if (browsingCategoryApps)
+                    menu_index = menuCategoryAppIndex(
+                        category_index, category_app_index);
+            }
+            if (Input.pressed(BTN_ID_BACK) && browsingCategoryApps) {
+                AudioFeedback::exitApp();
+                browsingCategoryApps = false;
+                delay(120);
+            }
         }
 
         drawReaperMenu();
 
-        if ((helpKeyPressed() || Input.pressed(BTN_ID_AUX))) {
+        if (browsingCategoryApps &&
+            (helpKeyPressed() || Input.pressed(BTN_ID_AUX))) {
             AudioFeedback::select();
-            menu_index = menuFlatAppIndex(category_app_index);
+            menu_index = menuCategoryAppIndex(category_index,
+                                              category_app_index);
             showAppHelp(menu_index);
             Input.consume(BTN_ID_AUX);
             delay(120);
             return;
         }
 
-        if (Input.pressed(BTN_ID_OK)) {
+        if (Input.pressed(BTN_ID_OK) && !browsingCategoryApps) {
+            AudioFeedback::select();
+            browsingCategoryApps = true;
+            category_app_index = 0;
+            menu_index = menuCategoryAppIndex(category_index, 0);
+            delay(150);
+        } else if (Input.pressed(BTN_ID_OK)) {
             AudioFeedback::launch();
-            menu_index = menuFlatAppIndex(category_app_index);
+            menu_index = menuCategoryAppIndex(category_index,
+                                              category_app_index);
             runningApp = true;
             Host.launch(menu_index);
 #ifdef REAPER_CARDPUTER_ADV

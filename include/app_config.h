@@ -46,7 +46,7 @@ namespace AppConfig {
 
     // ---------- Firmware / Identidad ----------
     constexpr const char* FIRMWARE_NAME    = "REAPER";
-    constexpr const char* FIRMWARE_VERSION = "v9.0";
+    constexpr const char* FIRMWARE_VERSION = "v10.0";
     constexpr const char* BUILD_LABEL      = "REAPER OS";
     constexpr const char* BOARD_NAME       = "Cardputer ADV";
     constexpr const char* DEV_HANDLE       = "WessYu";
