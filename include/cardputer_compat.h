@@ -1,6 +1,6 @@
 #pragma once
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 
 #include <Arduino.h>
 #include <U8g2lib.h>

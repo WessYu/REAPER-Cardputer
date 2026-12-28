@@ -21,16 +21,16 @@ struct MatrixDrop {
 static MatrixDrop drops[12];
 
 static const char* about_lines[] = {
-    "Dev: PepeAngell",
-    "ESP32 DevKit",
-    "Display: SSD1306",
-    "RF: nRF24 PA/LNA",
-    "Suite: BWifiKill",
-    "Version: 4.0",
-    "Build: V4 Visual",
-    "IG: pepeangelll",
-    "Git: pepeangell5",
-    "FB: esp32tools"
+    "Dev: WessYu",
+    "Cardputer ADV",
+    "Cap: CC1101 + NFC",
+    "Tela: 240x135",
+    "Suite: REAPER",
+    "Version: 9.0",
+    "Build: REAPER OS",
+    "IG: wess_blood",
+    "Git: WessYu",
+    "Site: REAPER-Cardputer"
 };
 
 static const int ABOUT_LINE_COUNT = sizeof(about_lines) / sizeof(about_lines[0]);
@@ -124,7 +124,7 @@ void aboutLoop() {
     u8g2.setDrawColor(0);
     u8g2.drawBox(0, 0, 128, 17);
     u8g2.setDrawColor(1);
-    UiTheme::drawHeader(u8g2, "ABOUT", UiTheme::FIRMWARE_VERSION);
+    UiTheme::drawHeader(u8g2, "SOBRE", UiTheme::FIRMWARE_VERSION);
 
     UiTheme::drawMiniWave(u8g2, 4, 63, millis() / 90);
     u8g2.sendBuffer();

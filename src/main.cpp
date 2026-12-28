@@ -53,7 +53,7 @@
 #include "input_manager.h"
 #include "app_lifecycle.h"
 #include "audio_feedback.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #endif
 
@@ -84,7 +84,7 @@ int target_channel = 1;
 // Constructores literales — NO los reorganizamos para no romper el wiring
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, 22, 21);
 RF24 jam1(AppConfig::NRF1_CE, AppConfig::NRF1_CSN, AppConfig::NRF_SPI_HZ);
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 // Compatibility handle: RF tools scan both bands sequentially on one radio.
 RF24 jam2(AppConfig::NRF1_CE, AppConfig::NRF1_CSN, AppConfig::NRF_SPI_HZ);
 #else
@@ -100,16 +100,17 @@ bool  browsingCategoryApps = false;
 float currentPos   = 0;
 bool  runningApp   = false;
 int   TOTAL_OPTIONS = 55;
+volatile int webLaunchRequest = -1;
 
 // --- ETIQUETAS DEL MENÚ (idénticas) ---
 const char* menu_labels[] = {
     "WIFI SCANNER",    // 0
     "WIFI RADAR",      // 1
     "CHANNEL SCAN",    // 2
-    "ANALIZADOR",      // 3
+    "ANALISADOR RF",      // 3
     "BT SCANNER",      // 4
     "PACKET MONITOR",  // 5
-    "MODO CENTINELA",  // 6
+    "CENTINELA",  // 6
     "JAMMER CANAL",    // 7
     "BARRIDO TOTAL",   // 8
     "BT JAMMER",       // 9
@@ -118,12 +119,12 @@ const char* menu_labels[] = {
     "MODO HIBRIDO",    // 12
     "EVIL PORTAL",     // 13
     "IP SCANNER",      // 14
-    "CONTROL ESCLAVO", // 15
-    "WEB DASHBOARD",   // 16
+    "CONTROLE REMOTO", // 15
+    "WEBUI",   // 16
     "BT REMOTE",       // 17
-    "LEER LOGS",       // 18
+    "LOGS",       // 18
     "ARCADE",          // 19
-    "ABOUT",           // 20
+    "SOBRE",           // 20
     "BT ANALYZER",     // 21
     "BT SPECTRUM",     // 22
     "RF HEATMAP",      // 23
@@ -133,7 +134,7 @@ const char* menu_labels[] = {
     "BT/WIFI COEX",    // 27
     "DUAL NRF SCOPE",  // 28
     "DEAUTHER",        // 29
-    "CONFIGURACION",   // 30
+    "CONFIG",   // 30
     "NRF DIAG",        // 31
     "HARDWARE",        // 32
     "USB RECON",       // 33
@@ -178,10 +179,10 @@ static const App apps[] = {
     /*  0 */ { "WIFI SCANNER",    wifiscanEnter,      wifiscanLoop,      wifiscanExit },
     /*  1 */ { "WIFI RADAR",      wifiRadarEnter,     wifiRadarLoop,     wifiRadarExit },
     /*  2 */ { "CHANNEL SCAN",    wifiChannelScanEnter, wifiChannelScanLoop, wifiChannelScanExit },
-    /*  3 */ { "ANALIZADOR",      spectrographEnter,  spectrographLoop,  spectrographExit },
+    /*  3 */ { "ANALISADOR RF",      spectrographEnter,  spectrographLoop,  spectrographExit },
     /*  4 */ { "BT SCANNER",      btscanSetup,        btscanLoop,        btscanExit },
     /*  5 */ { "PACKET MONITOR",  monitorEnter,       monitorLoop,       monitorExit      },
-    /*  6 */ { "MODO CENTINELA",  centinelaEnter,     centinelaLoop,     centinelaExit    },
+    /*  6 */ { "CENTINELA",  centinelaEnter,     centinelaLoop,     centinelaExit    },
     /*  7 */ { "JAMMER CANAL",    jammerSetup,        jammerLoop,        nullptr },
     /*  8 */ { "BARRIDO TOTAL",   totalJammerSetup,   totalJammerLoop,   nullptr },
     /*  9 */ { "BT JAMMER",       btJammerSetup,      btJammerLoop,      nullptr },
@@ -190,12 +191,12 @@ static const App apps[] = {
     /* 12 */ { "MODO HIBRIDO",    nullptr,            hybridAttackLoop,  nullptr },
     /* 13 */ { "EVIL PORTAL",     nullptr,            evilPortalLoop,    nullptr },
     /* 14 */ { "IP SCANNER",      ipScannerEnter,     ipScannerLoop,     ipScannerExit    },
-    /* 15 */ { "CONTROL ESCLAVO", slaveControlEnter,  slaveControlLoop,  slaveControlExit },
-    /* 16 */ { "WEB DASHBOARD",   startWebServer,     webDashboardLoop,  nullptr },
+    /* 15 */ { "CONTROLE REMOTO", slaveControlEnter,  slaveControlLoop,  slaveControlExit },
+    /* 16 */ { "WEBUI",   startWebServer,     webDashboardLoop,  nullptr },
     /* 17 */ { "BT REMOTE",       btRemoteEnter,      btRemoteLoop,      btRemoteExit },
-    /* 18 */ { "LEER LOGS",       nullptr,            logViewerLoop,     nullptr },
+    /* 18 */ { "LOGS",       nullptr,            logViewerLoop,     nullptr },
     /* 19 */ { "ARCADE",          gamesEnter,         gamesLoop,         gamesExit },
-    /* 20 */ { "ABOUT",           aboutEnter,         aboutLoop,         aboutExit },
+    /* 20 */ { "SOBRE",           aboutEnter,         aboutLoop,         aboutExit },
     /* 21 */ { "BT ANALYZER",     btAnalyzerEnter,    btAnalyzerLoop,    btAnalyzerExit },
     /* 22 */ { "BT SPECTRUM",     btSpectrumEnter,    btSpectrumLoop,    btSpectrumExit },
     /* 23 */ { "RF HEATMAP",      rfHeatmapEnter,     rfHeatmapLoop,     rfHeatmapExit },
@@ -205,7 +206,7 @@ static const App apps[] = {
     /* 27 */ { "BT/WIFI COEX",    coexViewEnter,      coexViewLoop,      coexViewExit },
     /* 28 */ { "DUAL NRF SCOPE",  dualNrfScopeEnter,  dualNrfScopeLoop,  dualNrfScopeExit },
     /* 29 */ { "DEAUTHER",        nullptr,            deautherLoop,      nullptr },
-    /* 30 */ { "CONFIGURACION",   systemSettingsEnter, systemSettingsLoop, systemSettingsExit },
+    /* 30 */ { "CONFIG",   systemSettingsEnter, systemSettingsLoop, systemSettingsExit },
     /* 31 */ { "NRF DIAG",        nrfDiagnosticEnter, nrfDiagnosticLoop, nrfDiagnosticExit },
     /* 32 */ { "HARDWARE",        nullptr,            reaperHardwareLoop,  nullptr },
     /* 33 */ { "USB RECON",       nullptr,            reaperUsbReconLoop,  nullptr },
@@ -234,7 +235,7 @@ static const App apps[] = {
 static const uint8_t APPS_COUNT = sizeof(apps) / sizeof(App);
 
 static bool helpKeyPressed() {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     static bool wasHeld = false;
     bool held = cardputerKeyPressed('h');
     bool pressed = held && !wasHeld;
@@ -249,7 +250,7 @@ static bool helpKeyPressed() {
 static void performBackCleanup() {
     esp_wifi_set_promiscuous(false);
     jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.stopConstCarrier();
 #endif
     if (menu_index == 16) asyncServer.end();
@@ -285,12 +286,12 @@ void setup() {
     }
 
     // The Cardputer port waits for the external nRF24 wiring to be selected.
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam1.begin();
     jam2.begin();
 #else
-    Serial.println("[BWK] Cardputer input: UP/DOWN, ENTER, BACKSPACE, SPACE");
-    Serial.println("[BWK] nRF24 disabled until external pin mapping is configured");
+    Serial.println("[REAPER] Cardputer input: UP/DOWN, ENTER, BACKSPACE, SPACE");
+    Serial.println("[REAPER] nRF24 disabled until external pin mapping is configured");
 #endif
 }
 
@@ -313,7 +314,7 @@ void loop() {
             menu_index = menuFlatAppIndex(category_app_index);
         }
 
-        drawBruceMenu();
+        drawReaperMenu();
 
         if ((helpKeyPressed() || Input.pressed(BTN_ID_AUX))) {
             AudioFeedback::select();
@@ -329,12 +330,25 @@ void loop() {
             menu_index = menuFlatAppIndex(category_app_index);
             runningApp = true;
             Host.launch(menu_index);
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
             cardputerWaitForKeysReleased();
 #endif
             delay(300);
         }
     } else {
+        // WebUI pediu para abrir outro modulo: encerra a WebUI
+        // (AP/servidor) e abre o modulo no aparelho.
+        if (webLaunchRequest >= 0 && menu_index == 16) {
+            int target = webLaunchRequest;
+            webLaunchRequest = -1;
+            Host.shutdown();
+            performBackCleanup();
+            menu_index = target;
+            runningApp = true;
+            Host.launch(menu_index);
+            delay(300);
+            return;
+        }
         // --- EJECUCIÓN ---
         if (helpKeyPressed() || Input.pressed(BTN_ID_AUX)) {
             AudioFeedback::select();

@@ -4,7 +4,7 @@
 #include "input_manager.h"
 #include "ui_theme.h"
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #endif
 
@@ -140,7 +140,7 @@ static void drawPinsPage(const HelpInfo& info) {
 
     if (info.usesNrf) {
         char pins[32];
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         snprintf(pins, sizeof(pins), "CE%u CS%u SCK%u",
                  AppConfig::NRF1_CE, AppConfig::NRF1_CSN, AppConfig::NRF_SPI_SCK);
         u8g2.drawStr(4, 48, pins);
@@ -192,7 +192,7 @@ static void drawHelpPage(uint8_t appIndex, uint8_t page) {
 }
 
 static bool helpKeyHeld() {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     return cardputerKeyPressed('h');
 #else
     return false;
@@ -230,7 +230,7 @@ void showAppHelp(uint8_t appIndex) {
         delay(15);
     }
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     cardputerWaitForKeysReleased();
 #endif
     Input.resetAll();

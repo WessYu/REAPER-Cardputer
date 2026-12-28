@@ -59,12 +59,12 @@ void hybridAttackLoop() {
             esp_wifi_set_promiscuous(true);
             jam1.begin();
             jam1.setDataRate(RF24_1MBPS);
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
             jam2.begin();
             jam2.setDataRate(RF24_1MBPS);
 #endif
             jam1.startConstCarrier(RF24_PA_MAX, 40);
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
             jam2.startConstCarrier(RF24_PA_MAX, 60);
 #endif
 
@@ -75,7 +75,7 @@ void hybridAttackLoop() {
             esp_wifi_set_promiscuous(false);
             WiFi.mode(WIFI_OFF);
             jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
             jam2.stopConstCarrier();
 #endif
         }
@@ -107,7 +107,7 @@ void hybridAttackLoop() {
             esp_wifi_80211_tx(WIFI_IF_STA, beacon_pkt, pos, false);
 
             jam1.setChannel(random(2, 40));
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
             jam2.setChannel(random(41, 80));
 #endif
 
@@ -116,7 +116,7 @@ void hybridAttackLoop() {
                 esp_wifi_set_promiscuous(false);
                 WiFi.mode(WIFI_OFF);
                 jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
                 jam2.stopConstCarrier();
 #endif
                 return;

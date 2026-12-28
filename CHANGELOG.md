@@ -1,5 +1,8 @@
 # Notas de versão
 
+## v9 — 28/12/2026
+WebUI completa com menu: início, módulos (abrir no aparelho), sistema, arquivos do SD (baixar/apagar), logs e configurações (brilho, volume, sons). AP `REAPER_OS` com senha `reaper123`. Identidade 100% REAPER: sem menções a outros sistemas na interface, no AP ou nas senhas (créditos de licença só no repositório).
+
 ## v8 — 28/12/2026
 Menu flat: ferramentas REAPER soltas no menu principal, sem categoria separada. Novo módulo BadUSB único: DuckyScript do SD em `/badusb` + payloads de controle embutidos, confirmação antes de executar, BACK aborta. 23 módulos.
 

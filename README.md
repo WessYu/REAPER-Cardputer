@@ -11,7 +11,7 @@ menu em tela cheia e WebUI <code>REAPER_OS</code>.
 <p align="center">
 <img alt="Platform" src="https://img.shields.io/badge/platform-Cardputer%20ADV-black">
 <img alt="Chip" src="https://img.shields.io/badge/chip-ESP32--S3-black">
-<img alt="Version" src="https://img.shields.io/badge/version-v8-white">
+<img alt="Version" src="https://img.shields.io/badge/version-v9-white">
 <img alt="Modules" src="https://img.shields.io/badge/modules-23-black">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-white">
 </p>
@@ -45,7 +45,7 @@ menu em tela cheia e WebUI <code>REAPER_OS</code>.
 | Boot animado | Caveira dot-matrix tremendo com glitch |
 | Menu | Tela cheia, estilo lista, branco no preto |
 | 23 módulos | Rede, BLE, RF, IR, NFC, mídia e games |
-| WebUI | `REAPER_OS`, caveira fixa no topo, logs e sistema |
+| WebUI | `REAPER_OS` (senha `reaper123`), menu completo: módulos, sistema, arquivos SD, logs e configurações |
 | Gallery | JPG, PNG, BMP e GIF animado do cartão SD |
 | Games | Emulador Game Boy / Game Boy Color |
 | IR Area | Philco Roku, TCL e ar-condicionado Samsung |
@@ -72,12 +72,12 @@ BWifiKill Cardputer ADV.
 
 ## Instalação
 
-1. Baixe `REAPER-full-app-v8.bin` da release mais recente.
+1. Baixe `REAPER-full-app-v9.bin` da release mais recente.
 2. Copie o arquivo para o cartão SD.
 3. No M5Launcher, instale o `.bin` a partir do SD.
 4. Para voltar, reinstale o firmware anterior pelo Launcher.
 
-**SHA-256 v8:** `8c094dba442c987464473db3ae476ff9fbec9e0f99db9a45797b4d9984f96dd9` (2.186.752 bytes)
+**SHA-256 v9:** `2320322c5212722fc8b4e34874213e9bdc9f9c4a24c2952e8bd847e528ac7e9f` (2.202.320 bytes)
 
 > Faça backup do SD antes de trocar de firmware.
 
@@ -110,9 +110,17 @@ em tela cheia. Navegue com cima/baixo, volte com BACK.
 
 ## WebUI
 
-No modo online o REAPER cria o ponto de acesso `REAPER_OS`. A página
-mostra a caveira tremendo no topo, módulos, logs e informações do
-sistema, no mesmo visual branco/preto do firmware.
+Abra **WEBUI** no aparelho e conecte no ponto de acesso `REAPER_OS`
+(senha `reaper123`), depois acesse `192.168.4.1`. A WebUI tem menu
+completo no visual branco/preto do firmware, caveira tremendo no topo:
+
+- **Início** — status rápido e atalhos
+- **Módulos** — lista com busca; abrir um módulo encerra a WebUI e o
+  abre no aparelho (ferramentas de ataque de rádio só no aparelho)
+- **Sistema** — bateria, heap, uptime, SD, clientes e reiniciar
+- **Arquivos** — navegar no SD, baixar e apagar arquivos
+- **Logs** — ver, baixar e apagar
+- **Configurações** — brilho, volume, mudo e sons
 
 ## Build
 

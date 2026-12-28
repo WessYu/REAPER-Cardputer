@@ -26,7 +26,7 @@ namespace AppConfig {
     constexpr uint8_t  SCREEN_H  = 64;
 
     // ---------- nRF24 ----------
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     // Shared with the microSD SPI bus. GPIO5/GPIO6 are external on ADV.
     constexpr uint8_t  NRF_SPI_SCK  = 40;
     constexpr uint8_t  NRF_SPI_MISO = 39;
@@ -45,22 +45,22 @@ namespace AppConfig {
     constexpr uint32_t NRF_SPI_HZ = 10000000;
 
     // ---------- Firmware / Identidad ----------
-    constexpr const char* FIRMWARE_NAME    = "BWifiKill";
-    constexpr const char* FIRMWARE_VERSION = "V4.0";
-    constexpr const char* BUILD_LABEL      = "V4 Visual";
-    constexpr const char* BOARD_NAME       = "ESP32 DevKit";
-    constexpr const char* DEV_HANDLE       = "PepeAngell";
+    constexpr const char* FIRMWARE_NAME    = "REAPER";
+    constexpr const char* FIRMWARE_VERSION = "v9.0";
+    constexpr const char* BUILD_LABEL      = "REAPER OS";
+    constexpr const char* BOARD_NAME       = "Cardputer ADV";
+    constexpr const char* DEV_HANDLE       = "WessYu";
 
     // ---------- AP del Web Dashboard ----------
     constexpr const char* WEB_AP_SSID      = "REAPER_OS";
-    constexpr const char* WEB_AP_PASSWORD  = "bwifikill40";
+    constexpr const char* WEB_AP_PASSWORD  = "reaper123";
     constexpr const char* WEB_AP_IP        = "192.168.4.1";
     constexpr uint16_t    WEB_PORT         = 80;
 
     // ---------- Redes sociales (About) ----------
-    constexpr const char* SOCIAL_INSTAGRAM = "pepeangelll";
-    constexpr const char* SOCIAL_GITHUB    = "pepeangell5";
-    constexpr const char* SOCIAL_FACEBOOK  = "esp32tools";
+    constexpr const char* SOCIAL_INSTAGRAM = "wess_blood";
+    constexpr const char* SOCIAL_GITHUB    = "WessYu";
+    constexpr const char* SOCIAL_FACEBOOK  = "wessyu.github.io/REAPER-Cardputer";
 
     // ---------- Input timings (ms) ----------
     // Debounce: tiempo que debe mantenerse estable un flanco

@@ -26,7 +26,7 @@ struct RadioDiag {
 };
 
 RadioDiag radio1;
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
 RadioDiag radio2;
 #endif
 uint32_t lastDrawMs = 0;
@@ -77,13 +77,13 @@ void runDiagnostics() {
     WiFi.mode(WIFI_OFF);
     jam1.stopConstCarrier();
     jam1.stopListening();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.stopConstCarrier();
     jam2.stopListening();
 #endif
 
     radio1 = testRadio(jam1);
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     radio2 = testRadio(jam2);
 #endif
     lastDrawMs = 0;
@@ -116,7 +116,7 @@ void drawDiagnostic() {
 
     u8g2.setFont(u8g2_font_5x7_tr);
     drawStatusLine(25, "NRF1", radio1);
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     u8g2.drawStr(4, 34, "NRF2 N/A en Cardputer");
 #else
     drawStatusLine(34, "NRF2", radio2);
@@ -158,7 +158,7 @@ void nrfDiagnosticExit() {
     jam1.stopConstCarrier();
     jam1.stopListening();
     jam1.powerDown();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.stopConstCarrier();
     jam2.stopListening();
     jam2.powerDown();

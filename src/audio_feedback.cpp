@@ -2,7 +2,7 @@
 #include "app_config.h"
 #include <Preferences.h>
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #ifdef digitalRead
 #undef digitalRead
 #endif
@@ -14,7 +14,7 @@
 
 namespace {
 constexpr uint8_t DEFAULT_VOLUME = 16;
-constexpr const char* PREF_NS = "bwkcfg";
+constexpr const char* PREF_NS = "reapercfg";
 
 uint32_t lastMoveMs = 0;
 uint32_t lastActivityMs = 0;
@@ -32,7 +32,7 @@ uint16_t clampPercent(uint16_t value) {
 
 void playTone(uint16_t freq, uint16_t durationMs) {
     if (mutedState || volumeState == 0) return;
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     if (!ready) return;
     M5Cardputer.Speaker.tone(freq, durationMs);
 #else
@@ -78,7 +78,7 @@ void begin() {
     }
     volumeState = clampPercent(volumeState);
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     M5Cardputer.Speaker.begin();
     M5Cardputer.Speaker.setVolume((uint8_t)map(volumeState, 0, 100, 0, 255));
     ready = M5Cardputer.Speaker.isEnabled();
@@ -104,7 +104,7 @@ void setMuted(bool enabled) {
 
 void setVolume(uint8_t percent) {
     volumeState = clampPercent(percent);
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     if (ready) M5Cardputer.Speaker.setVolume((uint8_t)map(volumeState, 0, 100, 0, 255));
 #endif
     saveSettings();

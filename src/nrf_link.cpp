@@ -63,7 +63,7 @@ static uint32_t lastDrawMs = 0;
 static uint8_t frameTick = 0;
 
 static RF24& linkRadio() {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     return jam1;
 #else
     return radioSelection == 0 ? jam1 : jam2;
@@ -71,7 +71,7 @@ static RF24& linkRadio() {
 }
 
 static RF24& idleRadio() {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     return jam1;
 #else
     return radioSelection == 0 ? jam2 : jam1;
@@ -107,7 +107,7 @@ static void configureBaseRadio() {
     jam2.stopListening();
 
     RF24& radio = linkRadio();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     RF24& idle = idleRadio();
     idle.powerDown();
 #endif
@@ -405,7 +405,7 @@ void nrfLinkLoop() {
             if (fieldSelection == 0) {
                 roleSelection = roleSelection == 0 ? 1 : 0;
             } else if (fieldSelection == 1) {
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
                 radioSelection = radioSelection == 0 ? 1 : 0;
 #endif
             } else {
@@ -416,7 +416,7 @@ void nrfLinkLoop() {
             if (fieldSelection == 0) {
                 roleSelection = roleSelection == 0 ? 1 : 0;
             } else if (fieldSelection == 1) {
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
                 radioSelection = radioSelection == 0 ? 1 : 0;
 #endif
             } else {

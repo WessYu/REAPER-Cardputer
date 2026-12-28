@@ -285,7 +285,7 @@ static void runWebSearch() {
     openIphoneApp("Safari");
     delay(700);
     sendShortcut('l');
-    typeIphoneText("instagram.com/pepeangelll");
+    typeIphoneText("github.com/WessYu/REAPER-Cardputer");
     delay(180);
     bleKeyboard.write(KEY_RETURN);
     delay(650);

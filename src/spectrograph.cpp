@@ -224,7 +224,7 @@ void spectrographLoop() {
 
         int s1 = 0;
         int s2 = 0;
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         jam1.setChannel(ch1);
         delayMicroseconds(100);
         for (int s = 0; s < 40; s++) {

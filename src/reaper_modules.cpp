@@ -1,13 +1,13 @@
 /**
  * @file reaper_modules.cpp
- * @brief REAPER modules ported to the BWifiKill Cardputer ADV base.
+ * @brief REAPER modules ported to the REAPER Cardputer ADV.
  *
- * Logic ported from the REAPER firmware (Bruce fork):
+ * Logic ported from the REAPER firmware :
  *   Hardware, USB Recon, IR Area, Net Tools, mDNS, Wake-on-LAN,
  *   Portal (captive-portal detection only, no bypass), BLE Recon.
- * UI rewritten to the BWifiKill API (u8g2 128x64 + UiTheme + Input);
+ * UI rewritten to the REAPER API (u8g2 128x64 + UiTheme + Input);
  * upstream screens, animation and menu rendering are untouched.
- * No features beyond upstream BWifiKill + existing REAPER modules.
+ * No features beyond existing REAPER modules.
  */
 #include "reaper_modules.h"
 
@@ -26,14 +26,14 @@
 
 #include "input_manager.h"
 #include "ui_theme.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #endif
 
 extern U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2;
 extern bool runningApp;
 
-// Cardputer ADV / M5 Cap CC1101 & NFC wiring (same as REAPER/Bruce).
+// Cardputer ADV / M5 Cap CC1101 & NFC wiring (REAPER wiring).
 static const int PIN_SD_CS = 12;
 static const int PIN_SPI_SCK = 40;
 static const int PIN_SPI_MISO = 39;
@@ -42,7 +42,7 @@ static const int PIN_CC1101_CS = 5;   // Cap CC1101 CS (G5)
 static const int PIN_IR_TX = 44;
 
 // ------------------------------------------------------------------
-// Shared UI helpers (BWifiKill look: header bar + 6x10 text)
+// Shared UI helpers (REAPER look: header bar + 6x10 text)
 // ------------------------------------------------------------------
 static void drawLines(const char *title, const std::vector<String> &lines, int scroll) {
     u8g2.clearBuffer();
@@ -125,7 +125,7 @@ static String textInput(const char *title, const String &initial, bool mask) {
             text.remove(text.length() - 1);
         }
         if (Input.pressed(BTN_ID_AUX) && text.length() < 48) text += ' ';
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         for (size_t i = 0; charset[i]; i++) {
             bool now = cardputerKeyPressed(charset[i]);
             if (now && !prev[i] && text.length() < 48) text += charset[i];
@@ -221,7 +221,7 @@ void reaperHardwareLoop() {
     lines.push_back("nRF24: not detected");
     lines.push_back("GPS: not detected");
     lines.push_back("IR TX pin: " + String(PIN_IR_TX));
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     int batt = cardputerBatteryLevel();
     lines.push_back("Battery: " + (batt >= 0 ? String(batt) + "%" : String("?")));
 #endif
@@ -834,7 +834,7 @@ void reaperPortalLoop() {
 
 // ------------------------------------------------------------------
 // BLE Recon: list nearby Bluetooth devices (Bluedroid stack already
-// used by BWifiKill's BLE keyboard, so no second BLE stack is added)
+// used by the BLE keyboard, so no second BLE stack is added)
 // ------------------------------------------------------------------
 void reaperBleReconLoop() {
     std::vector<String> lines = {"Scanning 8s..."};

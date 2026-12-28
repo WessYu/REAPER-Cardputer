@@ -1,7 +1,7 @@
 #include "ui_theme.h"
 #include "reaper_skull.h"
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #endif
 
@@ -125,12 +125,12 @@ void drawSplashFrame(U8G2& display, int progress, uint8_t frame) {
     display.setFont(u8g2_font_helvB12_tr);
     drawCenteredText(display, 53, "// REAPER");
     display.setFont(u8g2_font_5x7_tr);
-    display.drawStr(108, 53, "v8");
+    display.drawStr(108, 53, "v9");
     drawProgressBar(display, 14, 57, 100, 5, progress);
 }
 
 void drawBattery(U8G2& display, int x, int y) {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     int level = cardputerBatteryLevel();
     if (level < 0) return;
 

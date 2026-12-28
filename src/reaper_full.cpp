@@ -1,6 +1,6 @@
 /**
  * @file reaper_full.cpp
- * @brief REAPER full-build modules on the BWifiKill Cardputer ADV base.
+ * @brief REAPER full-build modules on the REAPER Cardputer ADV.
  *
  * Recon / detection / decode / own-device tools only:
  *   CSI Radar, ISS Tracker, Bit Pirate Lite, OUI-SPY, Paxcounter,
@@ -28,7 +28,7 @@
 
 #include "input_manager.h"
 #include "ui_theme.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #endif
 
@@ -135,7 +135,7 @@ static String fTextInput(const char *title, bool mask) {
             text.remove(text.length() - 1);
         }
         if (Input.pressed(BTN_ID_AUX) && text.length() < 48) text += ' ';
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         for (size_t i = 0; charset[i]; i++) {
             bool now = cardputerKeyPressed(charset[i]);
             if (now && !prev[i] && text.length() < 48) text += charset[i];
@@ -745,7 +745,7 @@ void reaperGhostBleLoop() {
         String svc = d.svcUuid;
         svc.toLowerCase();
         if (low.indexOf("flipper") >= 0)
-            flags.push_back("?Flipper " + String(d.rssi));
+            flags.push_back("?BLE dev " + String(d.rssi));
         if (low.indexOf("ray-ban") >= 0 || low.indexOf("rayban") >= 0 ||
             low.indexOf("meta") >= 0)
             flags.push_back("?Meta glasses " + String(d.rssi));

@@ -22,7 +22,7 @@ void webDashboardLoop() {
     snprintf(status, sizeof(status), "C%u", WiFi.softAPgetStationNum());
 
     u8g2.clearBuffer();
-    UiTheme::drawHeader(u8g2, "WEB DASHBOARD", status);
+    UiTheme::drawHeader(u8g2, "WEBUI", status);
 
     drawInfoRow(26, "SSID", AppConfig::WEB_AP_SSID);
     drawInfoRow(39, "PASS", AppConfig::WEB_AP_PASSWORD);

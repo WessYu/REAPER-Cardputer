@@ -24,6 +24,6 @@ void drawWebIcon(int x, int y);
 void drawRemoteIcon(int x, int y);
 
 // --- FUNCIONES DE INTERFAZ ---
-void drawBruceMenu();
+void drawReaperMenu();
 
 #endif

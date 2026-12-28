@@ -1,10 +1,10 @@
 #ifndef REAPER_MODULES_H
 #define REAPER_MODULES_H
 
-// REAPER modules ported onto the BWifiKill Cardputer ADV base.
+// REAPER modules for the REAPER Cardputer ADV.
 // Each entry is a blocking app loop: it runs its task, shows a
 // scrollable result screen and exits on BACK (runningApp = false),
-// the same exit pattern other BWifiKill modules use.
+// the same exit pattern other REAPER modules use.
 void reaperHardwareLoop();
 void reaperUsbReconLoop();
 void reaperIrAreaLoop();

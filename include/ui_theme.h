@@ -7,7 +7,7 @@
 namespace UiTheme {
 
 static const char* const FIRMWARE_NAME = "// REAPER";
-static const char* const FIRMWARE_VERSION = "v7.0";
+static const char* const FIRMWARE_VERSION = "v9.0";
 
 void drawHeader(U8G2& display, const char* title, const char* status = nullptr);
 void drawFooter(U8G2& display, const char* leftHint, const char* rightHint = nullptr);

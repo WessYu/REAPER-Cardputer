@@ -10,7 +10,7 @@
 #include <algorithm>
 #include "input_manager.h"
 #include "ui_theme.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "USB.h"
 #include "USBHIDKeyboard.h"
 #include "USBHIDConsumerControl.h"
@@ -33,7 +33,7 @@ static void drawMsg(const char* title, const String& a, const String& b="") {
     u8g2.sendBuffer();
 }
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 static uint8_t keyFor(const String& t) {
     if (t=="ENTER"||t=="RETURN") return KEY_RETURN;
     if (t=="TAB") return KEY_TAB;
@@ -176,7 +176,7 @@ void reaperBadUsbLoop() {
                 delay(20);
             }
             if (go) {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
                 Kb.begin(); Cc.begin(); USB.begin();
                 drawMsg("// BADUSB", "rodando...", "BACK aborta");
                 delay(600); // host enumeration

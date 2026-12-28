@@ -26,7 +26,7 @@ bool editing = false;
 uint32_t toastUntil = 0;
 
 uint8_t brightnessPercent() {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     uint8_t raw = cardputerBrightness();
     if (raw <= 20) return 0;
     return (uint16_t)(raw - 20) * 100 / 235;
@@ -36,7 +36,7 @@ uint8_t brightnessPercent() {
 }
 
 void setBrightnessPercent(uint8_t percent) {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     percent = percent > 100 ? 100 : percent;
     uint8_t raw = 20 + ((uint16_t)percent * 235 / 100);
     cardputerSetBrightness(raw);

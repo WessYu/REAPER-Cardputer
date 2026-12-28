@@ -325,7 +325,7 @@ static void drawCategoryIcon(uint8_t icon, int x, int y) {
     }
 }
 
-// REAPER v6 menu: Flipper-style full-screen list, white dot-matrix on
+// REAPER v6 menu: full-screen full-screen list, white dot-matrix on
 // black, selected row inverted. No split screen, nothing cropped:
 // 5 rows of 9px under a 13px header fit the 128x64 buffer exactly.
 static void drawListHeader(const char* title, const char* status) {
@@ -378,6 +378,6 @@ static void drawFlatMenu() {
     u8g2.sendBuffer();
 }
 
-void drawBruceMenu() {
+void drawReaperMenu() {
     drawFlatMenu();
 }

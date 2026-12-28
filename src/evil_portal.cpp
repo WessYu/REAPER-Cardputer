@@ -113,7 +113,7 @@ void startJammer(int channel) {
     jam1.setChannel(rf_ch);
     jam1.startConstCarrier(RF24_PA_MAX, rf_ch);
     
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.begin();
     jam2.setPALevel(RF24_PA_MAX);
     jam2.setDataRate(RF24_2MBPS);
@@ -124,7 +124,7 @@ void startJammer(int channel) {
 
 void stopJammer() {
     jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.stopConstCarrier();
 #endif
 }

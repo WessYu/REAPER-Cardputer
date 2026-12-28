@@ -12,7 +12,7 @@
 
 #include "input_manager.h"
 #include "ui_theme.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #undef digitalRead
 #undef pinMode
@@ -85,7 +85,7 @@ static void drawList(const std::vector<String>& files, int sel) {
     u8g2.sendBuffer();
 }
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 static AnimatedGIF gif;
 static void* gifOpen(const char* fname, int32_t* pSize) {
     File* f = new File(SD.open(fname));
@@ -193,7 +193,7 @@ void reaperGalleryLoop() {
         }
         drawList(files, sel);
         if (Input.pressed(BTN_ID_BACK)) break;
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         if (Input.pressed(BTN_ID_OK) && !files.empty()) {
             int nav = viewImage(files[sel]);
             while (nav != 0) {

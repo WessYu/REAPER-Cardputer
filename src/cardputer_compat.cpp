@@ -1,6 +1,6 @@
 #include "cardputer_compat.h"
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 
 #undef digitalRead
 #undef pinMode
@@ -55,7 +55,7 @@ void cardputerBegin() {
     cfg.fallback_board = m5::board_t::board_M5CardputerADV;
     M5Cardputer.begin(cfg, true);
     Preferences prefs;
-    if (prefs.begin("bwkcfg", true)) {
+    if (prefs.begin("reapercfg", true)) {
         brightness = prefs.getUChar("bright", brightness);
         prefs.end();
     }
@@ -68,7 +68,7 @@ void cardputerBegin() {
     M5Cardputer.Display.fillScreen(0x0000);
     cardputerReady = true;
 
-    Serial.println("[BWK] M5Cardputer display and keyboard initialized");
+    Serial.println("[REAPER] M5Cardputer display and keyboard initialized");
 }
 
 void cardputerUpdate() {
@@ -123,7 +123,7 @@ void cardputerSetBrightness(uint8_t value) {
     if (cardputerReady) M5Cardputer.Display.setBrightness(brightness);
 
     Preferences prefs;
-    if (!prefs.begin("bwkcfg", false)) return;
+    if (!prefs.begin("reapercfg", false)) return;
     prefs.putUChar("bright", brightness);
     prefs.end();
 }

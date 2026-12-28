@@ -20,7 +20,7 @@
 
 #include "input_manager.h"
 #include "ui_theme.h"
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 #include "cardputer_compat.h"
 #undef digitalRead
 #undef pinMode
@@ -107,7 +107,7 @@ static const uint16_t DMG_PALETTE[12] = {
 };
 
 static void lcdDrawLine(struct gb_s* gb, const uint8_t* pixels, const uint_fast8_t line) {
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
     if (line >= LCD_HEIGHT) return;
     static uint16_t row[FB_W];
     int y = (int)line * FB_H / LCD_HEIGHT;
@@ -180,7 +180,7 @@ static void saveSram(GbPriv& p, const String& savPath) {
     if (f) { f.write(p.cartRam, p.cartRamSize); f.close(); p.ramDirty = false; }
 }
 
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
 static void playRom(const String& path) {
     GbPriv priv;
     priv.cache = (uint8_t*)malloc(CACHE_BANKS * BANK_SIZE);
@@ -264,7 +264,7 @@ void reaperGamesLoop() {
         }
         drawList(files, sel);
         if (Input.pressed(BTN_ID_BACK)) break;
-#ifdef BWK_CARDPUTER_ADV
+#ifdef REAPER_CARDPUTER_ADV
         if (Input.pressed(BTN_ID_OK) && !files.empty()) {
             playRom(files[sel]);
             Input.resetAll();

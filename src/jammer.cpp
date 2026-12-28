@@ -47,7 +47,7 @@ static void drawChannelGauge(int channel, bool active) {
 
 void jammerSetup() {
     jam1.begin();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.begin();
 #endif
 
@@ -57,7 +57,7 @@ void jammerSetup() {
     jam1.setAutoAck(false);
     jam1.stopListening();
 
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
     jam2.setAddressWidth(3);
     jam2.setRetries(0, 0);
     jam2.setDataRate(RF24_2MBPS);
@@ -70,7 +70,7 @@ void jammerLoop() {
     if (digitalRead(BTN_BACK) == LOW) {
         isAttacking = false;
         jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
         jam2.stopConstCarrier();
 #endif
         delay(200);
@@ -106,7 +106,7 @@ void jammerLoop() {
             jam1.startConstCarrier(RF24_PA_MAX, (uint8_t)freq);
         } else {
             jam1.stopConstCarrier();
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
             jam2.stopConstCarrier();
 #endif
         }
@@ -118,7 +118,7 @@ void jammerLoop() {
     u8g2.sendBuffer();
 
     if (isAttacking) {
-#ifndef BWK_CARDPUTER_ADV
+#ifndef REAPER_CARDPUTER_ADV
         int freq = (jamChannel * 5) + 2;
         jam2.setChannel(freq);
         for (int i = 0; i < 20; i++) {
