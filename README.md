@@ -7,7 +7,7 @@ branco dot-matrix no preto. Boot com caveira tremendo, menu tela cheia,
 WebUI `REAPER_OS` com a caveira fixa no topo.
 
 <p align="center">
-<img src="assets/boot.svg" width="360" alt="Boot screen">
+<img src="assets/reaper-boot.svg" width="360" alt="Boot screen">
 <img src="assets/menu.svg" width="360" alt="Menu screen">
 </p>
 
