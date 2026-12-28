@@ -1,6 +1,6 @@
 # // REAPER — Cardputer ADV
 
-<p align="center"><img src="assets/reaper-boot.svg" width="420" alt="REAPER"></p>
+<p align="center"><img src="assets/floppy-hero.svg" width="420" alt="REAPER"></p>
 
 Firmware para **M5Stack Cardputer ADV + Cap CC1101 & NFC**, identidade
 branco dot-matrix no preto. Boot com caveira tremendo, menu tela cheia,
