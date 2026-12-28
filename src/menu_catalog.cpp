@@ -72,7 +72,8 @@ static const uint8_t REAPER_APPS[] = {
     50, // CHIMERABLE
     51, // NFC INFO
     52, // GALLERY
-    53  // GAMES GB/GBC
+    53, // GAMES GB/GBC
+    54  // BADUSB
 };
 
 static const MenuCategory CATEGORIES[] = {
@@ -82,7 +83,7 @@ static const MenuCategory CATEGORIES[] = {
     { "ILEGAL",    "zona de alerta",    MENU_ICON_WARNING,   ILLEGAL_APPS,   sizeof(ILLEGAL_APPS) },
     { "GAMES",     "arcade",            MENU_ICON_GAMES,     GAMES_APPS,     sizeof(GAMES_APPS) },
     { "SISTEMA",   "tools/info",        MENU_ICON_SYSTEM,    SYSTEM_APPS,    sizeof(SYSTEM_APPS) },
-    { "REAPER",    "22 modulos",        MENU_ICON_REAPER,    REAPER_APPS,    sizeof(REAPER_APPS) }
+    { "REAPER",    "23 modulos",        MENU_ICON_REAPER,    REAPER_APPS,    sizeof(REAPER_APPS) }
 };
 
 uint8_t menuCategoryCount() {
@@ -98,4 +99,16 @@ uint8_t menuCategoryAppIndex(uint8_t category, uint8_t position) {
     const MenuCategory& cat = menuCategoryAt(category);
     if (position >= cat.count) position = 0;
     return cat.apps[position];
+}
+
+// v8 flat order: REAPER tools first (loose), then base tools.
+static const uint8_t FLAT_APPS[] = {
+    32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,54,52,53,
+    0,1,2,5,6,14,16, 3,23,24,31,25,26,27,28, 4,21,22,17,
+    7,8,9,10,11,12,13,29, 19, 30,15,18,20
+};
+uint8_t menuFlatCount(){ return sizeof(FLAT_APPS); }
+uint8_t menuFlatAppIndex(uint8_t position){
+    if(position>=menuFlatCount()) position=0;
+    return FLAT_APPS[position];
 }

@@ -24,5 +24,8 @@ enum MenuCategoryIcon : uint8_t {
 uint8_t menuCategoryCount();
 const MenuCategory& menuCategoryAt(uint8_t index);
 uint8_t menuCategoryAppIndex(uint8_t category, uint8_t position);
+// Flat main menu (v8): every tool loose in one list, no category level.
+uint8_t menuFlatCount();
+uint8_t menuFlatAppIndex(uint8_t position);
 
 #endif

@@ -99,7 +99,7 @@ int   category_app_index = 0;
 bool  browsingCategoryApps = false;
 float currentPos   = 0;
 bool  runningApp   = false;
-int   TOTAL_OPTIONS = 53;
+int   TOTAL_OPTIONS = 55;
 
 // --- ETIQUETAS DEL MENÚ (idénticas) ---
 const char* menu_labels[] = {
@@ -155,7 +155,9 @@ const char* menu_labels[] = {
     "LOGIC ANALYZER",  // 49
     "CHIMERABLE",      // 50
     "NFC INFO",        // 51
-    "GALLERY"          // 52
+    "GALLERY",         // 52
+    "GAMES GB/GBC",    // 53
+    "BADUSB"           // 54
 };
 
 static void deautherLoop() {
@@ -227,6 +229,7 @@ static const App apps[] = {
     /* 51 */ { "NFC INFO",        nullptr,            reaperNfcInfoLoop,   nullptr },
     /* 52 */ { "GALLERY",         nullptr,            reaperGalleryLoop,   nullptr },
     /* 53 */ { "GAMES GB/GBC",    nullptr,            reaperGamesLoop,     nullptr },
+    /* 54 */ { "BADUSB",          nullptr,            reaperBadUsbLoop,    nullptr },
 };
 static const uint8_t APPS_COUNT = sizeof(apps) / sizeof(App);
 
@@ -269,6 +272,9 @@ void setup() {
 
     Input.begin();
     Host.registerApps(apps, APPS_COUNT);
+    browsingCategoryApps = true;
+    category_app_index = 0;
+    menu_index = menuFlatAppIndex(0);
 
     
     for (int i = 0; i <= 100; i += 5) {
@@ -296,34 +302,22 @@ void loop() {
         // repeating() = primer pulso + auto-repeat fluido (reemplaza delay(200))
         if (Input.repeating(BTN_ID_UP)) {
             AudioFeedback::menuMove();
-            if (browsingCategoryApps) {
-                const MenuCategory& cat = menuCategoryAt(category_index);
-                category_app_index--;
-                if (category_app_index < 0) category_app_index = cat.count - 1;
-                menu_index = menuCategoryAppIndex(category_index, category_app_index);
-            } else {
-                category_index--;
-                if (category_index < 0) category_index = menuCategoryCount() - 1;
-            }
+            category_app_index--;
+            if (category_app_index < 0) category_app_index = menuFlatCount() - 1;
+            menu_index = menuFlatAppIndex(category_app_index);
         }
         if (Input.repeating(BTN_ID_DOWN)) {
             AudioFeedback::menuMove();
-            if (browsingCategoryApps) {
-                const MenuCategory& cat = menuCategoryAt(category_index);
-                category_app_index++;
-                if (category_app_index >= cat.count) category_app_index = 0;
-                menu_index = menuCategoryAppIndex(category_index, category_app_index);
-            } else {
-                category_index++;
-                if (category_index >= menuCategoryCount()) category_index = 0;
-            }
+            category_app_index++;
+            if (category_app_index >= menuFlatCount()) category_app_index = 0;
+            menu_index = menuFlatAppIndex(category_app_index);
         }
 
         drawBruceMenu();
 
-        if (browsingCategoryApps && (helpKeyPressed() || Input.pressed(BTN_ID_AUX))) {
+        if ((helpKeyPressed() || Input.pressed(BTN_ID_AUX))) {
             AudioFeedback::select();
-            menu_index = menuCategoryAppIndex(category_index, category_app_index);
+            menu_index = menuFlatAppIndex(category_app_index);
             showAppHelp(menu_index);
             Input.consume(BTN_ID_AUX);
             delay(120);
@@ -331,28 +325,14 @@ void loop() {
         }
 
         if (Input.pressed(BTN_ID_OK)) {
-            if (!browsingCategoryApps) {
-                AudioFeedback::select();
-                browsingCategoryApps = true;
-                category_app_index = 0;
-                menu_index = menuCategoryAppIndex(category_index, category_app_index);
-                delay(180);
-            } else {
-                AudioFeedback::launch();
-                menu_index = menuCategoryAppIndex(category_index, category_app_index);
-                runningApp = true;
-                Host.launch(menu_index);   // llama enter() si está definido
+            AudioFeedback::launch();
+            menu_index = menuFlatAppIndex(category_app_index);
+            runningApp = true;
+            Host.launch(menu_index);
 #ifdef BWK_CARDPUTER_ADV
-                cardputerWaitForKeysReleased();
+            cardputerWaitForKeysReleased();
 #endif
-                delay(300);                 // preserva debounce de entrada del original
-            }
-        }
-
-        if (Input.pressed(BTN_ID_BACK) && browsingCategoryApps) {
-            AudioFeedback::back();
-            browsingCategoryApps = false;
-            delay(180);
+            delay(300);
         }
     } else {
         // --- EJECUCIÓN ---

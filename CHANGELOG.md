@@ -1,5 +1,8 @@
 # Notas de versão
 
+## v8 — 28/12/2026
+Menu flat: ferramentas REAPER soltas no menu principal, sem categoria separada. Novo módulo BadUSB único: DuckyScript do SD em `/badusb` + payloads de controle embutidos, confirmação antes de executar, BACK aborta. 23 módulos.
+
 ## v7 — 28/12/2026
 Games GB/GBC (core Walnut-CGB): ROMs do SD em `/games`, save SRAM, WASD + L/K. 22 módulos.
 

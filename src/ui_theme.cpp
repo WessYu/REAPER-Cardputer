@@ -125,7 +125,7 @@ void drawSplashFrame(U8G2& display, int progress, uint8_t frame) {
     display.setFont(u8g2_font_helvB12_tr);
     drawCenteredText(display, 53, "// REAPER");
     display.setFont(u8g2_font_5x7_tr);
-    display.drawStr(108, 53, "v7");
+    display.drawStr(108, 53, "v8");
     drawProgressBar(display, 14, 57, 100, 5, progress);
 }
 

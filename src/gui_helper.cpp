@@ -364,43 +364,20 @@ static void drawListRow(int row, const char* label, const char* sub, bool select
     u8g2.setDrawColor(1);
 }
 
-static void drawCategoryScreen() {
-    uint8_t total = menuCategoryCount();
+static void drawFlatMenu() {
+    uint8_t total = menuFlatCount();
     u8g2.clearBuffer();
     char status[8];
-    snprintf(status, sizeof(status), "%d/%d", category_index + 1, total);
+    snprintf(status, sizeof(status), "%d/%d", category_app_index + 1, total);
     drawListHeader("// REAPER", status);
-    int start = constrain(category_index - 2, 0, max(0, (int)total - 5));
+    int start = constrain(category_app_index - 2, 0, max(0, (int)total - 5));
     for (int row = 0; row < 5 && start + row < total; row++) {
-        const MenuCategory& cat = menuCategoryAt(start + row);
-        char sub[8];
-        snprintf(sub, sizeof(sub), "%d", cat.count);
-        drawListRow(row, cat.name, sub, start + row == category_index);
-    }
-    u8g2.sendBuffer();
-}
-
-static void drawCategoryAppList() {
-    const MenuCategory& cat = menuCategoryAt(category_index);
-    u8g2.clearBuffer();
-    char status[8];
-    snprintf(status, sizeof(status), "%d/%d", category_app_index + 1, cat.count);
-    char title[20];
-    snprintf(title, sizeof(title), "// %s", cat.name);
-    drawListHeader(title, status);
-    int start = constrain(category_app_index - 2, 0, max(0, (int)cat.count - 5));
-    for (int row = 0; row < 5 && start + row < cat.count; row++) {
-        int appIdx = menuCategoryAppIndex(category_index, start + row);
+        int appIdx = menuFlatAppIndex(start + row);
         drawListRow(row, menu_labels[appIdx], nullptr, start + row == category_app_index);
     }
     u8g2.sendBuffer();
 }
 
 void drawBruceMenu() {
-    if (!browsingCategoryApps) {
-        drawCategoryScreen();
-        return;
-    }
-
-    drawCategoryAppList();
+    drawFlatMenu();
 }

@@ -11,8 +11,8 @@ menu em tela cheia e WebUI <code>REAPER_OS</code>.
 <p align="center">
 <img alt="Platform" src="https://img.shields.io/badge/platform-Cardputer%20ADV-black">
 <img alt="Chip" src="https://img.shields.io/badge/chip-ESP32--S3-black">
-<img alt="Version" src="https://img.shields.io/badge/version-v7-white">
-<img alt="Modules" src="https://img.shields.io/badge/modules-22-black">
+<img alt="Version" src="https://img.shields.io/badge/version-v8-white">
+<img alt="Modules" src="https://img.shields.io/badge/modules-23-black">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-white">
 </p>
 
@@ -44,7 +44,7 @@ menu em tela cheia e WebUI <code>REAPER_OS</code>.
 |---|---|
 | Boot animado | Caveira dot-matrix tremendo com glitch |
 | Menu | Tela cheia, estilo lista, branco no preto |
-| 22 módulos | Rede, BLE, RF, IR, NFC, mídia e games |
+| 23 módulos | Rede, BLE, RF, IR, NFC, mídia e games |
 | WebUI | `REAPER_OS`, caveira fixa no topo, logs e sistema |
 | Gallery | JPG, PNG, BMP e GIF animado do cartão SD |
 | Games | Emulador Game Boy / Game Boy Color |
@@ -72,12 +72,12 @@ BWifiKill Cardputer ADV.
 
 ## Instalação
 
-1. Baixe `REAPER-full-app-v7.bin` da release mais recente.
+1. Baixe `REAPER-full-app-v8.bin` da release mais recente.
 2. Copie o arquivo para o cartão SD.
 3. No M5Launcher, instale o `.bin` a partir do SD.
 4. Para voltar, reinstale o firmware anterior pelo Launcher.
 
-**SHA-256 v7:** `340a63aaaec846b8c0cd0e71afa4231a325dbd84dc930391cf6eea34a6e288c4` (2.150.112 bytes)
+**SHA-256 v8:** `8c094dba442c987464473db3ae476ff9fbec9e0f99db9a45797b4d9984f96dd9` (2.186.752 bytes)
 
 > Faça backup do SD antes de trocar de firmware.
 
@@ -90,6 +90,10 @@ BWifiKill Cardputer ADV.
 | Voltar | DEL / BACK |
 | Games: A / B | `L` / `K` |
 | Games: Start / Select | Enter ou `1` / Espaço ou `2` |
+
+## BadUSB
+
+Módulo único: scripts DuckyScript (`.txt`/`.ducky`) em `/badusb` no SD + payloads de controle embutidos (hello, lock, mute). Tela de confirmação antes de executar; BACK aborta. Use só nos seus dispositivos ou com autorização.
 
 ## Games GB/GBC
 
@@ -146,7 +150,7 @@ Firmware for the **M5Stack Cardputer ADV + Cap CC1101 & NFC** with a
 white dot-matrix on black identity: shaking-skull boot animation,
 full-screen menu, and the `REAPER_OS` WebUI with the skull pinned on top.
 
-22 modules covering hardware info, USB recon, IR (Philco Roku, TCL,
+23 modules covering hardware info, USB recon, IR (Philco Roku, TCL,
 Samsung AC), net tools, mDNS, Wake-on-LAN, portal detection, BLE recon
 and collection, CSI radar, ISS tracker, I2C/GPIO explorer, OUI
 inventory, paxcounter, tracker-signature scan, CC1101 RF spectrum,

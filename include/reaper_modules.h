@@ -29,5 +29,6 @@ void reaperChimeraBleLoop();
 void reaperNfcInfoLoop();
 void reaperGalleryLoop();
 void reaperGamesLoop();
+void reaperBadUsbLoop();
 
 #endif
