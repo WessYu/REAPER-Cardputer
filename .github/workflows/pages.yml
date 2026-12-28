@@ -57,7 +57,7 @@ jobs:
           cp docs/index.html _site/index.html
           cp docs/manifest.json _site/manifest.json
           cp -r assets _site/assets
-          printf '{"version":"7.0.0","commit":"%s"}\n' "$GITHUB_SHA" > _site/version.json
+          printf '{"version":"8.0.0","commit":"%s"}\n' "$GITHUB_SHA" > _site/version.json
           BUILD_DIR=".pio/build/cardputer_adv"
           BOOT_APP0="$(find "$HOME/.platformio/packages" -path "*/tools/partitions/boot_app0.bin" -print -quit)"
           test -n "$BOOT_APP0"
