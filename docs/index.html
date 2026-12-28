@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>// REAPER — Cardputer ADV</title>
+<meta name="description" content="Firmware REAPER para M5Stack Cardputer ADV + Cap CC1101 & NFC. Instale direto pelo cabo USB.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#000;--panel:#0a0a0a;--line:#2a2a2a;--text:#f2f2f2;--muted:#9a9a9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;background-image:radial-gradient(#1c1c1c 1px,transparent 1px);background-size:22px 22px}
+a{color:#fff}main{max-width:980px;margin:0 auto;padding:28px 18px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.logo{font-weight:800;letter-spacing:.18em}.ver{border:1px solid #fff;padding:3px 9px;font-size:12px}
+.hero{text-align:center;padding:38px 0 10px}
+.hero img.floppy{width:min(430px,88vw);animation:shake .55s infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+h1{font-size:clamp(34px,7vw,64px);letter-spacing:.22em;margin:18px 0 6px}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;line-height:1.6}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 8px}
+esp-web-install-button{--esp-tools-button-color:#000;--esp-tools-button-background-color:#fff;--esp-tools-button-border-radius:0}
+.btn{display:inline-block;border:1px solid #fff;color:#fff;text-decoration:none;padding:13px 22px;font-weight:700;letter-spacing:.08em}
+.btn:hover{background:#fff;color:#000}
+.note{color:var(--muted);font-size:13px;line-height:1.7;max-width:680px;margin:14px auto;text-align:center}
+section{margin-top:52px}h2{letter-spacing:.18em;border-bottom:1px solid var(--line);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px}.card b{display:block;margin-bottom:6px}.card span{color:var(--muted);font-size:13px;line-height:1.55}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:14px}.screens img{width:100%;border:1px solid var(--line);background:#000}
+@media(max-width:640px){.screens{grid-template-columns:1fr}}
+.rel{border-left:2px solid #fff;padding:4px 0 4px 18px;margin:22px 0}.rel h3{margin:0 0 4px}.rel time{color:var(--muted);font-size:12px}.rel p{color:#cfcfcf;line-height:1.65;margin:8px 0}
+ol{line-height:1.9;color:#d8d8d8}code{background:#161616;padding:2px 6px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+</style>
+</head>
+<body><main>
+<nav><span class="logo">// REAPER</span><span class="ver" id="version">v7</span></nav>
+
+<header class="hero">
+<img class="floppy" src="assets/floppy-hero.svg" alt="REAPER floppy">
+<h1>REAPER</h1>
+<p class="sub">Firmware para <b>M5Stack Cardputer ADV + Cap CC1101 &amp; NFC</b>.
+Branco dot-matrix no preto, caveira tremendo no boot, 22 módulos,
+WebUI <code>REAPER_OS</code>, Gallery e emulador GB/GBC.</p>
+<div class="cta">
+<esp-web-install-button manifest="manifest.json"><button slot="activate" class="btn">⚡ INSTALAR PELO CABO</button><span slot="unsupported">Use Chrome ou Edge no computador para instalar pelo cabo.</span><span slot="not-allowed">Web Serial bloqueado neste navegador/contexto.</span></esp-web-install-button>
+<a class="btn" href="firmware/REAPER-app.bin" download>⬇ BAIXAR .BIN (Launcher/SD)</a>
+<a class="btn" href="https://github.com/WessYu/REAPER-Cardputer">GitHub</a>
+</div>
+<p class="note">Instalação pelo cabo usa Web Serial (Chrome/Edge, HTTPS): conecte o Cardputer
+via USB-C, clique em instalar e escolha a porta. A instalação completa <b>apaga a flash</b>
+e substitui o firmware atual (inclusive o M5Launcher). Para manter o Launcher, baixe o
+<code>.bin</code> e instale pelo cartão SD.</p>
+</header>
+
+<section><h2>TELAS</h2><div class="screens">
+<img src="assets/reaper-boot.svg" alt="Boot REAPER, caveira tremendo">
+<img src="assets/menu.svg" alt="Menu REAPER">
+</div></section>
+
+<section><h2>MÓDULOS (22)</h2><div class="grid" id="modules"></div></section>
+
+<section><h2>COMO INSTALAR</h2><ol>
+<li><b>Pelo cabo:</b> Chrome/Edge → cabo USB-C → <b>Instalar pelo cabo</b> → porta serial do Cardputer → confirmar. Se não detectar, segure o botão de boot (G0) ao conectar.</li>
+<li><b>Pelo SD (M5Launcher):</b> baixe o <code>.bin</code>, copie para o cartão SD e instale pelo Launcher.</li>
+<li><b>Games:</b> coloque suas ROMs em <code>/games/*.gb|*.gbc</code> no SD (nenhuma ROM incluída). L = A, K = B, WASD = D-pad.</li>
+<li><b>Gallery:</b> imagens/GIFs em <code>/gallery</code> no SD.</li>
+</ol></section>
+
+<section><h2>NOTAS DE VERSÃO</h2><div id="releases"></div></section>
+
+<footer>// REAPER — ferramenta de estudo e teste em dispositivos próprios ou com autorização explícita.<br>
+Base BWifiKill Cardputer ADV (MIT) · Emulador Walnut-CGB (MIT) · <a href="https://github.com/WessYu/REAPER-Cardputer">código-fonte</a></footer>
+</main>
+<script>
+const modules=[["Hardware","Info do aparelho, SD, Cap e bateria"],["USB Recon","Reconhecimento USB"],["IR Area","Philco Roku, TCL e ar Samsung"],["Net Tools","Ferramentas de rede"],["mDNS","Descoberta de serviços locais"],["Wake-on-LAN","Acorda máquinas na rede"],["Portal","Detecção de captive portal"],["BLE Recon","Scan Bluetooth LE"],["CSI Radar","Presença/movimento via CSI Wi-Fi"],["ISS Tracker","Posição da ISS em tempo real"],["Bit Pirate Lite","Scan I2C e visor de GPIO"],["OUI-SPY","Inventário Wi-Fi/BLE por fabricante"],["Paxcounter","Contagem de dispositivos próximos"],["BLE Collector","Scan BLE com CSV no SD"],["GhostBLE Lite","Assinaturas possíveis de trackers"],["RF Spectrum","Espectro RSSI do CC1101"],["RTL433 Lite","Monitor de pulsos 433 MHz"],["Logic Analyzer Lite","Forma de onda digital"],["ChimeraBLE Lite","Beacon BLE próprio REAPER"],["NFC Info","Detecção ST25R3916, somente leitura"],["Gallery","Fotos e GIFs do SD em tela cheia"],["Games GB/GBC","Emulador Game Boy / Color com save"]];
+document.getElementById('modules').innerHTML=modules.map(m=>`<div class="card"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+const releases=[
+["v7","28/12/2026","Games GB/GBC: emulador Game Boy/Game Boy Color (core Walnut-CGB), ROMs do SD em /games, save SRAM automático, controles WASD + L/K. 22 módulos."],
+["v6","28/12/2026","Redesign REAPER: identidade Flipper-style branco dot-matrix, boot com caveira do floppy tremendo, menu tela cheia, Gallery (fotos/GIF do SD) e WebUI REAPER_OS com caveira fixa no topo."],
+["v5","27/12/2026","IR Area completo: Philco Roku e antiga, TCL Roku e RCA, ar-condicionado Samsung (On 23C/Off/18C/26C) com frames de estado e checksum."],
+["v4","27/12/2026","Ícones próprios 32×32 para os 20 módulos REAPER e caveira na categoria."],
+["v3","27/12/2026","Correção definitiva da rotação da tela (landscape 240×135) e fim do piscar."],
+["v2","27/12/2026","Primeira tentativa de correção da tela de lado."],
+["v1","27/12/2026","Primeira build: base BWifiKill Cardputer ADV + categoria REAPER com 20 módulos (CSI Radar, ISS Tracker, Bit Pirate, OUI-SPY, Paxcounter, BLE Collector, GhostBLE, RF Spectrum, RTL433, Logic Analyzer, ChimeraBLE, NFC Info e mais)."]];
+document.getElementById('releases').innerHTML=releases.map(r=>`<article class="rel"><h3>${r[0]}</h3><time>${r[1]}</time><p>${r[2]}</p></article>`).join('');
+fetch('version.json').then(r=>r.json()).then(v=>{if(v.version)document.getElementById('version').textContent=v.version}).catch(()=>{});
+</script>
+</body></html>

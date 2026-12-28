@@ -16,6 +16,8 @@ menu em tela cheia e WebUI <code>REAPER_OS</code>.
 <img alt="License" src="https://img.shields.io/badge/license-MIT-white">
 </p>
 
+<p align="center"><b><a href="https://wessyu.github.io/REAPER-Cardputer/">⚡ Site e instalador pelo cabo USB</a></b> · <a href="CHANGELOG.md">Notas de versão</a></p>
+
 <p align="center">
 <img src="assets/reaper-boot.svg" width="360" alt="Boot REAPER">
 <img src="assets/menu.svg" width="360" alt="Menu REAPER">

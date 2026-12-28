@@ -1,0 +1,1 @@
+{"builds":[{"chipFamily":"ESP32-S3","parts":[{"offset":0,"path":"firmware/REAPER-merged.bin"}]}],"home_page":"https://wessyu.github.io/REAPER-Cardputer/","name":"REAPER — Cardputer ADV","new_install_prompt_erase":true,"version":"v7"}
